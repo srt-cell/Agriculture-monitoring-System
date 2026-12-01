@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FarmSaathi Agriculture System</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 FarmSaathi</h1>
+    <p>Smart Agriculture Monitoring System</p>
+    <span id="status">Offline Ready</span>
+</header>
+
+<nav>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('crops')">Crops</button>
+    <button onclick="showPage('irrigation')">Irrigation</button>
+    <button onclick="showPage('equipment')">Equipment</button>
+    <button onclick="showPage('market')">Market Price</button>
+    <button onclick="showPage('weather')">Weather</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page">
+    <h2>Farm Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">🌾 Crops <h2 id="cropCount">0</h2></div>
+        <div class="card">💧 Irrigation <h2 id="waterCount">0</h2></div>
+        <div class="card">🚜 Equipment <h2 id="equipmentCount">0</h2></div>
+    </div>
+
+    <h3>Welcome to FarmSaathi</h3>
+    <p>Manage your complete farm using one application.</p>
+</section>
+
+<section id="crops" class="page">
+    <h2>Crop Management</h2>
+
+    <input id="cropName" placeholder="Enter crop name">
+    <button onclick="addCrop()">Add Crop</button>
+
+    <ul id="cropList"></ul>
+</section>
+
+<section id="irrigation" class="page">
+    <h2>Irrigation Management</h2>
+
+    <input id="waterCrop" placeholder="Crop name">
+    <input id="waterTime" type="time">
+
+    <button onclick="addWater()">Save Irrigation</button>
+
+    <ul id="waterList"></ul>
+</section>
+
+<section id="equipment" class="page">
+    <h2>Agricultural Equipment</h2>
+
+    <input id="equipmentName" placeholder="Equipment name">
+
+    <button onclick="addEquipment()">Add Equipment</button>
+
+    <ul id="equipmentList"></ul>
+</section>
+
+<section id="market" class="page">
+    <h2>Market Price Management</h2>
+
+    <input id="marketCrop" placeholder="Crop name">
+    <input id="marketPrice" type="number" placeholder="Price per quintal">
+
+    <button onclick="addMarket()">Save Market Price</button>
+
+    <ul id="marketList"></ul>
+</section>
+
+<section id="weather" class="page">
+    <h2>Weather Monitoring</h2>
+
+    <p>Offline weather records</p>
+
+    <input id="temperature" type="number" placeholder="Temperature °C">
+    <input id="humidity" type="number" placeholder="Humidity %">
+
+    <button onclick="saveWeather()">Save Weather</button>
+
+    <p id="weatherResult"></p>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
